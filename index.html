@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Basavaraj Kalburgi | AI/ML Engineer – Computer Vision & Edge Deployment</title>
+  <meta name="description" content="Portfolio of Basavaraj Kalburgi, AI/ML Engineer. Production computer vision, ONNX, C++ inference, industrial automation.">
+  <!-- Preconnect & simple font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #f8fafc;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #0f172a;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* simple container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* header / nav - minimal */
+    .navbar {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(2px);
+      background: rgba(255,255,255,0.96);
+    }
+    .nav-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.3px;
+      color: #0f172a;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #334155;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: #2563eb;
+    }
+    .resume-nav {
+      background: #0f172a;
+      color: white !important;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+    }
+    .resume-nav:hover {
+      background: #1e293b;
+      color: white;
+    }
+
+    /* buttons & utils */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #0f172a;
+      color: white;
+      padding: 0.7rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.85rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover {
+      background: #1e293b;
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      padding: 0.7rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.85rem;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+
+    /* hero layout */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 0.9fr;
+      gap: 3rem;
+      padding: 4rem 0 3rem;
+      align-items: center;
+    }
+    .hero-left h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: #e2e8f0;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+      color: #1e293b;
+      margin-bottom: 1rem;
+      letter-spacing: 0.3px;
+    }
+    .hero-desc {
+      font-size: 1rem;
+      color: #334155;
+      margin: 1rem 0 1.8rem;
+      line-height: 1.6;
+      max-width: 90%;
+    }
+    .stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .stat-item h3 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+    .stat-item p {
+      font-size: 0.75rem;
+      color: #475569;
+      font-weight: 500;
+    }
+    /* profile image */
+    .profile-card {
+      background: #ffffff;
+      border-radius: 28px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+    }
+    .profile-card img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      display: block;
+    }
+    .profile-badge {
+      padding: 1rem 1.2rem;
+      background: white;
+      border-top: 1px solid #eef2ff;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .badge-icon {
+      background: #eef2ff;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #2563eb;
+    }
+
+    /* section styling */
+    .section {
+      padding: 4rem 0;
+      border-top: 1px solid #e2e8f0;
+    }
+    .section-header {
+      margin-bottom: 2.5rem;
+    }
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+    .section-sub {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: #2563eb;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+
+    /* about grid */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 0.8fr;
+      gap: 2.5rem;
+    }
+    .about-text {
+      color: #334155;
+      line-height: 1.7;
+    }
+    .info-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 1.2rem;
+      margin-bottom: 1rem;
+    }
+    .info-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: #2563eb;
+      margin-bottom: 0.4rem;
+    }
+
+    /* projects grid */
+    .projects-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .project-item {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      transition: all 0.2s;
+    }
+    .project-item:hover {
+      border-color: #b9d0f0;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.03);
+    }
+    .project-info {
+      flex: 2;
+    }
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.75rem 0;
+    }
+    .tag {
+      background: #f1f5f9;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      color: #1e293b;
+    }
+    .project-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .project-desc {
+      color: #475569;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      max-width: 90%;
+    }
+    .metric {
+      background: #f8fafc;
+      padding: 1rem 1.2rem;
+      border-radius: 20px;
+      text-align: center;
+      min-width: 120px;
+      border: 1px solid #eef2ff;
+    }
+    .metric-number {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* experience list */
+    .exp-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .exp-row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 2rem;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid #eef2ff;
+    }
+    .exp-date {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #475569;
+    }
+    .exp-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    .exp-company {
+      color: #2563eb;
+      font-size: 0.85rem;
+      margin: 0.2rem 0 0.5rem;
+    }
+    .exp-desc {
+      font-size: 0.85rem;
+      color: #334155;
+      line-height: 1.6;
+    }
+
+    /* skills grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+    .skill-card {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 1.2rem;
+    }
+    .skill-cat {
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      font-size: 0.9rem;
+    }
+    .skill-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .skill-badge {
+      background: #f1f5f9;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 500;
+    }
+
+    /* achievements */
+    .achievement-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+    .achieve-card {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 1rem;
+    }
+
+    /* contact area */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 1rem;
+      text-decoration: none;
+      color: #0f172a;
+      transition: 0.2s;
+    }
+    .contact-row:hover {
+      border-color: #2563eb;
+    }
+    .resume-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 1.6rem;
+      text-align: center;
+    }
+
+    footer {
+      border-top: 1px solid #e2e8f0;
+      padding: 2rem 0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: #64748b;
+    }
+
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: 1fr; gap: 2rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .exp-row { grid-template-columns: 1fr; gap: 0.5rem; }
+      .contact-wrapper { grid-template-columns: 1fr; }
+      .container { padding: 0 1.2rem; }
+      .project-desc { max-width: 100%; }
+      .nav-links { display: none; }
+      .navbar .resume-nav { display: inline-block; }
+    }
+
+    @keyframes fadeSlide {
+      0% { opacity: 0; transform: translateY(12px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up {
+      animation: fadeSlide 0.5s ease forwards;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-flex">
+    <div class="logo">Basavaraj Kalburgi</div>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="https://drive.google.com/uc?export=download&id=1t254H-idKsRSz622fpMAh0xQ5-rJWKkp" target="_blank" class="resume-nav">Resume PDF</a>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+    <!-- Hero section -->
+    <div class="hero">
+      <div class="hero-left">
+        <span class="hero-tag">AI/ML Engineer · Computer Vision</span>
+        <h1>Basavaraj Kalburgi</h1>
+        <p class="hero-desc">
+          I design and deploy production-grade vision systems for manufacturing, pharmaceutical, and industrial clients. 
+          PyTorch → ONNX → C++ inference engines that run on factory floors. Models with 95–99% accuracy, real constraints, real data.
+        </p>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+          <a href="#work" class="btn-primary">View projects →</a>
+          <a href="https://drive.google.com/uc?export=download&id=1t254H-idKsRSz622fpMAh0xQ5-rJWKkp" target="_blank" class="btn-outline">Download resume (PDF)</a>
+        </div>
+        <div class="stats">
+          <div class="stat-item"><h3>4</h3><p>production systems</p></div>
+          <div class="stat-item"><h3>99%</h3><p>peak recall</p></div>
+          <div class="stat-item"><h3>3</h3><p>countries</p></div>
+          <div class="stat-item"><h3>1+ yr</h3><p>industry exp</p></div>
+        </div>
+      </div>
+      <div class="profile-card">
+        <img src="https://drive.google.com/thumbnail?id=17ut6r4_2e7R24ow0RjTTYSQV3_TGqOSG&sz=w800" 
+             alt="Basavaraj Kalburgi profile" 
+             onerror="this.src='https://placehold.co/500x600/e2e8f0/1e293b?text=BK+Portrait'">
+        <div class="profile-badge">
+          <div class="badge-icon">BK</div>
+          <div><strong>Basavaraj Kalburgi</strong><br><span style="font-size: 0.7rem; color:#475569;">Bengaluru, India · available for opportunities</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- About / technical philosophy -->
+    <div class="section" id="about">
+      <div class="section-header">
+        <div class="section-sub">background</div>
+        <h2 class="section-title">Engineering reliable AI for industrial environments</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>I build computer vision systems that move beyond notebooks. My focus is on clean architecture, ONNX export, and low-latency C++ inference. I’ve worked with clients like P&G Oral-B (USA), HPF Germany, and LCC USA — delivering defect detection, thermal seal inspection, and automated grading.</p>
+          <p style="margin-top: 1rem;">Production constraints drive my engineering: reproducible pipelines, design patterns (Factory, Strategy), and edge deployment. I also contribute to open-source mental health AI (Project Sukoon) using LangGraph and RAG.</p>
+          <div style="background: #f1f5f9; border-radius: 18px; padding: 1rem; margin-top: 1.2rem;">
+            <span style="font-weight: 500;">📍 Current focus:</span> Edge AI · Real-time vision · Agentic workflows
+          </div>
+        </div>
+        <div>
+          <div class="info-card">
+            <div class="info-label">education</div>
+            <div><strong>B.E. Computer Science & Engineering</strong></div>
+            <div style="font-size:0.8rem; color:#475569;">KLE Technological University, Hubli · 2021–2025</div>
+          </div>
+          <div class="info-card">
+            <div class="info-label">current role</div>
+            <div><strong>Software Developer (CV & ML)</strong></div>
+            <div style="font-size:0.8rem;">Spookfish Innovations · Jan 2025 – present</div>
+            <div style="font-size:0.75rem; color:#475569; margin-top: 4px;">Industrial automation, C++ inference, client deployments</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Projects section (technical) -->
+    <div class="section" id="work">
+      <div class="section-header">
+        <div class="section-sub">selected work</div>
+        <h2 class="section-title">Production deployments</h2>
+      </div>
+      <div class="projects-grid">
+        <div class="project-item">
+          <div class="project-info">
+            <div class="tech-tags"><span class="tag">Classification</span><span class="tag">ONNX</span><span class="tag">C++</span></div>
+            <h3 class="project-title">Coin grading system</h3>
+            <p class="project-desc">ResNet18 fine-tuned for multi-class coin grading. Exported to ONNX and integrated into a high-throughput C++ inference engine (Factory pattern). Eliminated manual grading for a US dealer, processing thousands of coins daily.</p>
+            <div class="tech-tags"><span class="tag">PyTorch</span><span class="tag">ONNX Runtime</span><span class="tag">Design patterns</span></div>
+          </div>
+          <div class="metric"><div class="metric-number">>95%</div><div style="font-size:0.7rem;">accuracy</div></div>
+        </div>
+        <div class="project-item">
+          <div class="project-info">
+            <div class="tech-tags"><span class="tag">Thermal imaging</span><span class="tag">Statistical QA</span></div>
+            <h3 class="project-title">Oral-B package seal inspection</h3>
+            <p class="project-desc">Thermal pixel distribution analysis for high-speed packaging lines. Adaptive thresholds based on mean intensity and variance. Real-time PASS/REJECT logic for P&G, reducing seal defects reaching dispatch.</p>
+            <div class="tech-tags"><span class="tag">OpenCV</span><span class="tag">Python</span><span class="tag">Statistical methods</span></div>
+          </div>
+          <div class="metric"><div class="metric-number">98%</div><div style="font-size:0.7rem;">detection rate</div></div>
+        </div>
+        <div class="project-item">
+          <div class="project-info">
+            <div class="tech-tags"><span class="tag">Object detection</span><span class="tag">Pharma compliance</span></div>
+            <h3 class="project-title">Blister pack defect detection</h3>
+            <p class="project-desc">Two-stage pipeline: MMDetection for defect localisation (cracks, missing pills) + EfficientNet-B0 for classification. Deployed in Germany with real-time alarm triggers. 99% recall in pharma environment.</p>
+            <div class="tech-tags"><span class="tag">MMDetection</span><span class="tag">EfficientNet</span><span class="tag">ONNX C++</span></div>
+          </div>
+          <div class="metric"><div class="metric-number">99%</div><div style="font-size:0.7rem;">recall</div></div>
+        </div>
+        <div class="project-item">
+          <div class="project-info">
+            <div class="tech-tags"><span class="tag">LangGraph</span><span class="tag">RAG</span><span class="tag">Open Source</span></div>
+            <h3 class="project-title">Project Sukoon · AI mental health</h3>
+            <p class="project-desc">Multi-turn empathetic agents for under-resourced communities in India. LangGraph state management, Pinecone vector store, and culturally safe dialogue. Part of People+AI initiative.</p>
+            <div class="tech-tags"><span class="tag">AutoGen</span><span class="tag">FAISS</span><span class="tag">NLP</span></div>
+          </div>
+          <div class="metric"><div class="metric-number">OSS</div><div style="font-size:0.7rem;">open source</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Experience -->
+    <div class="section" id="experience">
+      <div class="section-header">
+        <div class="section-sub">career</div>
+        <h2 class="section-title">Work experience</h2>
+      </div>
+      <div class="exp-list">
+        <div class="exp-row">
+          <div class="exp-date">Jan 2025 – present</div>
+          <div><div class="exp-title">Software Developer (CV & ML)</div><div class="exp-company">Spookfish Innovations</div><div class="exp-desc">Deployed 3 production computer vision systems for clients in USA, Germany, India. Built C++ inference engines using ONNX, implemented Factory and Pipeline design patterns. Achieved 95–99% accuracy on defect detection, thermal inspection, and classification tasks. Clients: P&G Oral-B, HPF Germany, LCC USA.</div></div>
+        </div>
+        <div class="exp-row">
+          <div class="exp-date">Apr 2025 – Sep 2025</div>
+          <div><div class="exp-title">AI Engineer (Freelance)</div><div class="exp-company">IdeaboxAI · No-code agent platform</div><div class="exp-desc">Developed HR automation agents for resume screening and interview scheduling. Integrated RAG pipelines with Pinecone and OpenAI. Built multilingual PDF comparison agent using OCR + NLP.</div></div>
+        </div>
+        <div class="exp-row">
+          <div class="exp-date">2024 – present</div>
+          <div><div class="exp-title">Core Member</div><div class="exp-company">Google Developer Club, KLE Tech</div><div class="exp-desc">Organised workshops on LLMs, MLOps, and model deployment. Mentored 40+ students in computer vision projects.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills / Stack technical -->
+    <div class="section" id="skills">
+      <div class="section-header">
+        <div class="section-sub">technical stack</div>
+        <h2 class="section-title">Tools & technologies</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card"><div class="skill-cat">Core ML</div><div class="skill-items"><span class="skill-badge">PyTorch</span><span class="skill-badge">TensorFlow</span><span class="skill-badge">Scikit-learn</span><span class="skill-badge">ONNX</span><span class="skill-badge">TorchScript</span></div></div>
+        <div class="skill-card"><div class="skill-cat">Computer Vision</div><div class="skill-items"><span class="skill-badge">OpenCV</span><span class="skill-badge">Detection/Classification</span><span class="skill-badge">Thermal Imaging</span><span class="skill-badge">OCR</span><span class="skill-badge">MMDetection</span></div></div>
+        <div class="skill-card"><div class="skill-cat">Edge & Systems</div><div class="skill-items"><span class="skill-badge">C++</span><span class="skill-badge">ONNX Runtime</span><span class="skill-badge">Design Patterns</span><span class="skill-badge">Docker</span><span class="skill-badge">Linux</span></div></div>
+        <div class="skill-card"><div class="skill-cat">LLM / Agents</div><div class="skill-items"><span class="skill-badge">LangGraph</span><span class="skill-badge">AutoGen</span><span class="skill-badge">RAG</span><span class="skill-badge">Pinecone</span><span class="skill-badge">FAISS</span></div></div>
+        <div class="skill-card"><div class="skill-cat">Infra & MLOps</div><div class="skill-items"><span class="skill-badge">AWS EC2</span><span class="skill-badge">CI/CD</span><span class="skill-badge">REST APIs</span><span class="skill-badge">Git</span><span class="skill-badge">GitHub Actions</span></div></div>
+      </div>
+    </div>
+
+    <!-- Achievements (simple) -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-sub">recognition</div>
+        <h2 class="section-title">Awards & milestones</h2>
+      </div>
+      <div class="achievement-grid">
+        <div class="achieve-card"><strong>🏆 Google GenAI Hackathon</strong><br>Winner 2024</div>
+        <div class="achieve-card"><strong>Samsung Solve for Tomorrow</strong><br>Top 50 national</div>
+        <div class="achieve-card"><strong>Smart India Hackathon</strong><br>Top 10 finalist</div>
+        <div class="achieve-card"><strong>Google I/O 2025</strong><br>Attendee · Bangalore</div>
+      </div>
+    </div>
+
+    <!-- Contact + resume card -->
+    <div class="section" id="contact">
+      <div class="contact-wrapper">
+        <div>
+          <div class="section-sub">connect</div>
+          <h2 class="section-title" style="margin-bottom: 1rem;">Let's discuss engineering challenges</h2>
+          <p style="color: #334155; margin-bottom: 1.5rem;">Open to roles in computer vision, edge AI, and industrial automation. Based in Bengaluru, open to remote/onsite.</p>
+          <div class="contact-details">
+            <a href="mailto:suprithk2711@gmail.com" class="contact-row"><span style="font-size:1.2rem;">✉️</span> suprithk2711@gmail.com</a>
+            <a href="https://www.linkedin.com/in/basavaraj-kalburgi/" target="_blank" class="contact-row"><span style="font-size:1.2rem;">🔗</span> linkedin.com/in/basavaraj-kalburgi</a>
+            <div class="contact-row"><span style="font-size:1.2rem;">📍</span> Bengaluru, Karnataka, India</div>
+          </div>
+        </div>
+        <div class="resume-card">
+          <div style="font-size:0.7rem; color:#2563eb; font-weight: 600;">RESUME 2025</div>
+          <h3 style="margin: 0.5rem 0 0.2rem;">Basavaraj Kalburgi</h3>
+          <p style="font-size:0.8rem; margin-bottom: 1rem;">AI/ML Engineer · Computer Vision</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; margin-bottom: 1.2rem;">
+            <span style="background:#f1f5f9; padding:0.2rem 0.7rem; border-radius:20px; font-size:0.7rem;">ONNX</span>
+            <span style="background:#f1f5f9; padding:0.2rem 0.7rem; border-radius:20px; font-size:0.7rem;">C++ inference</span>
+            <span style="background:#f1f5f9; padding:0.2rem 0.7rem; border-radius:20px; font-size:0.7rem;">Industrial vision</span>
+          </div>
+          <a href="https://drive.google.com/uc?export=download&id=1t254H-idKsRSz622fpMAh0xQ5-rJWKkp" target="_blank" class="btn-primary" style="width:100%; justify-content: center;">⬇️ Download resume PDF</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div>© 2025 Basavaraj Kalburgi</div>
+  <div><a href="mailto:suprithk2711@gmail.com" style="text-decoration: none; color:#64748b;">Contact</a> &nbsp;|&nbsp; <a href="https://drive.google.com/uc?export=download&id=1t254H-idKsRSz622fpMAh0xQ5-rJWKkp" style="text-decoration: none; color:#64748b;">Resume</a></div>
+</footer>
+
+<script>
+  // simple fade on scroll without heavy dependencies
+  const fadeElements = document.querySelectorAll('.project-item, .exp-row, .skill-card, .achieve-card, .contact-row, .resume-card');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  fadeElements.forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(12px)';
+    el.style.transition = 'opacity 0.45s ease, transform 0.45s ease';
+    observer.observe(el);
+  });
+  // set initial visible for hero elements
+  document.querySelectorAll('.hero-left, .profile-card').forEach(el => {
+    el.style.opacity = '1';
+  });
+</script>
+</body>
+</html>
